@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>儿童识字小报生成器</h1>
+        <p class="subtitle">输入主题和标题，自动生成儿童识字学习小报</p>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="theme">主题/场景</label>
+                <input type="text" id="theme" placeholder="如：超市、医院、公园、学校">
+            </div>
+            <div class="input-group">
+                <label for="title">大标题</label>
+                <input type="text" id="title" placeholder="如：走进超市、快乐医院">
+            </div>
+            <button id="generateBtn" class="generate-btn">
+                <span class="btn-text">生成识字小报</span>
+                <span class="btn-loading" style="display:none;">生成中...</span>
+            </button>
+        </div>
+
+        <div class="status-section" id="statusSection" style="display:none;">
+            <div class="status-message" id="statusMessage"></div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display:none;">
+            <div class="result-header">
+                <h2>生成结果</h2>
+                <button class="btn-preview" id="previewBtn" title="放大预览">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                    </svg>
+                    全屏预览
+                </button>
+            </div>
+            <div class="image-container" id="imageContainer">
+                <div class="image-placeholder">
+                    <div class="spinner"></div>
+                    <p>图片加载中...</p>
+                </div>
+                <img id="resultImage" alt="生成的识字小报" style="display:none;">
+            </div>
+            <div class="image-info" id="imageInfo" style="display:none;">
+                <span id="imageDimensions"></span>
+                <span id="imageSize"></span>
+            </div>
+            <div class="action-buttons">
+                <a id="downloadLink" class="btn-download" download="识字小报.png">
+                    下载图片
+                </a>
+                <button id="regenerateBtn" class="btn-secondary">重新生成</button>
+            </div>
+        </div>
+
+        <!-- 全屏预览模态框 -->
+        <div class="preview-modal" id="previewModal" style="display:none;">
+            <div class="modal-overlay" id="modalOverlay"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose" title="关闭">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+                <div class="modal-toolbar">
+                    <button class="modal-tool-btn" id="modalZoomIn" title="放大">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            <line x1="11" y1="8" x2="11" y2="14"></line>
+                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
+                    </button>
+                    <button class="modal-tool-btn" id="modalZoomOut" title="缩小">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
+                    </button>
+                    <button class="modal-tool-btn" id="modalReset" title="重置">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                    </button>
+                    <span class="modal-zoom-level" id="modalZoomLevel">100%</span>
+                </div>
+                <div class="modal-image-wrapper">
+                    <img id="modalImage" alt="全屏预览">
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>使用 DeepSeek AI + Nano Banana Pro 图像生成</p>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/llm.js"></script>
+    <script src="js/image-gen.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
