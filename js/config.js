@@ -9,14 +9,14 @@
 const CONFIG = {
     // DeepSeek API 配置
     DEEPSEEK: {
-        API_KEY: 'sk-f22929d7375744fdb43a719f280f6593',  // 请替换为实际的 API Key
+        API_KEY: 'YOUR_DEEPSEEK_API_KEY',  // 请替换为实际的 API Key
         BASE_URL: 'https://api.deepseek.com/v1',
         MODEL: 'deepseek-chat'
     },
 
     // Nano Banana Pro API 配置
     NANO_BANANA: {
-        API_KEY: '879ac9e02e4ef1bf4940975766dc009a',  // 请替换为实际的 API Key
+        API_KEY: 'YOUR_NANO_BANANA_API_KEY',  // 请替换为实际的 API Key
         BASE_URL: 'https://api.kie.ai/api/v1/jobs',
         MODEL: 'nano-banana-pro'
     },
